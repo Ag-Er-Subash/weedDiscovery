@@ -15,7 +15,13 @@ class VegetationSegmentation:
         )
 
 
-    def process(self, frame):
+    def process(self, frame, lower_green=None, upper_green=None):
+
+        if lower_green is None:
+            lower_green = self.lower_green
+
+        if upper_green is None:
+            upper_green = self.upper_green
 
         hsv = cv2.cvtColor(
             frame,
@@ -24,19 +30,19 @@ class VegetationSegmentation:
 
         mask = cv2.inRange(
             hsv,
-            self.lower_green,
-            self.upper_green
-        )
+            lower_green,
+            upper_green
+    )
 
         kernel = np.ones(
-            (5, 5),
-            np.uint8
-        )
+                (5, 5),
+                np.uint8
+            )
 
         mask = cv2.morphologyEx(
-            mask,
-            cv2.MORPH_OPEN,
-            kernel
-        )
+                mask,
+                cv2.MORPH_OPEN,
+                kernel
+            )
 
         return mask
